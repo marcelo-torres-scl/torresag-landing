@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Torres AG - Administración de Edificios y Asesorías</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --verde-torres: #1db584;
+            --verde-claro: #26c995;
+            --azul-oscuro: #1a3a52;
+            --gris-profesional: #2d3e50;
+            --blanco: #ffffff;
+            --gris-claro: #f8f9fa;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            color: var(--gris-profesional);
+        }
+
+        .navbar {
+            background: var(--blanco);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            width: 50px;
+            height: 50px;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, var(--azul-oscuro) 0%, var(--gris-profesional) 100%);
+            color: var(--blanco);
+            padding: 6rem 2rem;
+            text-align: center;
+            min-height: 600px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-logo {
+            width: 100px;
+            height: 100px;
+            margin-bottom: 2rem;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            letter-spacing: -1px;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            margin-bottom: 1.5rem;
+            opacity: 0.95;
+            max-width: 600px;
+            line-height: 1.6;
+        }
+
+        .servicios-preview {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .servicio-badge {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 1rem;
+            border-radius: 8px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .servicio-badge:hover {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: rgba(255, 255, 255, 0.3);
+            transform: translateY(-5px);
+        }
+
+        .servicio-badge h3 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .servicio-badge p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            margin: 0;
+        }
+
+        .cta-section {
+            background: var(--blanco);
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .cta-section h2 {
+            font-size: 2.5rem;
+            color: var(--azul-oscuro);
+            margin-bottom: 1rem;
+        }
+
+        .cta-section p {
+            font-size: 1.1rem;
+            color: var(--gris-profesional);
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .form-container {
+            max-width: 500px;
+            margin: 0 auto 2rem;
+        }
+
+        .email-form {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .email-form input {
+            flex: 1;
+            padding: 1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .email-form input:focus {
+            outline: none;
+            border-color: var(--verde-torres);
+            box-shadow: 0 0 0 3px rgba(29, 181, 132, 0.1);
+        }
+
+        .btn-primary {
+            padding: 1rem 2.5rem;
+            background: linear-gradient(135deg, var(--verde-torres) 0%, var(--verde-claro) 100%);
+            color: var(--blanco);
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(29, 181, 132, 0.3);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        .footer {
+            background: var(--azul-oscuro);
+            color: var(--blanco);
+            padding: 3rem 2rem 2rem;
+            text-align: center;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: var(--blanco);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .social-links a:hover {
+            background: var(--verde-torres);
+            transform: translateY(-5px);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .social-links svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        .footer-text {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            margin-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 2rem;
+        }
+
+        .success-message {
+            display: none;
+            color: var(--verde-torres);
+            font-weight: 600;
+            margin-top: 1rem;
+        }
+
+        .success-message.show {
+            display: block;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .cta-section h2 {
+                font-size: 2rem;
+            }
+
+            .email-form {
+                flex-direction: column;
+            }
+
+            .btn-primary {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container" style="display: flex; align-items: center; justify-content: space-between;">
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 500 500'%3E%3Cdefs%3E%3ClinearGradient id='grad' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%231db584;stop-opacity:1' /%3E%3Cstop offset='100%25' style='stop-color:%2326c995;stop-opacity:1' /%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='500' height='500' fill='url(%23grad)'/%3E%3Ctext x='50%25' y='50%25' font-family='Arial, sans-serif' font-size='120' font-weight='bold' fill='white' text-anchor='middle' dominant-baseline='middle' letter-spacing='10'%3ETA%3C/text%3E%3C/svg%3E" alt="Torres AG" class="logo">
+            <span style="font-size: 1.2rem; font-weight: 700; color: var(--azul-oscuro);">Torres AG</span>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 500 500'%3E%3Cdefs%3E%3ClinearGradient id='grad' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%231db584;stop-opacity:1' /%3E%3Cstop offset='100%25' style='stop-color:%2326c995;stop-opacity:1' /%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='500' height='500' fill='url(%23grad)'/%3E%3Ctext x='50%25' y='50%25' font-family='Arial, sans-serif' font-size='120' font-weight='bold' fill='white' text-anchor='middle' dominant-baseline='middle' letter-spacing='10'%3ETA%3C/text%3E%3C/svg%3E" alt="Torres AG Logo" class="hero-logo">
+        
+        <h1>En Construcción</h1>
+        <p>Estamos preparando algo especial para ti. Torres AG llega pronto con soluciones integrales para tu negocio.</p>
+        
+        <div class="servicios-preview">
+            <div class="servicio-badge">
+                <h3>🏢 Administración de Edificios</h3>
+                <p>Gestión integral de propiedades</p>
+            </div>
+            <div class="servicio-badge">
+                <h3>📊 Asesorías a PYMEs</h3>
+                <p>Consultoría empresarial especializada</p>
+            </div>
+            <div class="servicio-badge">
+                <h3>🔍 Auditorías de Edificios</h3>
+                <p>Inspecciones profesionales</p>
+            </div>
+            <div class="servicio-badge">
+                <h3>🏠 Corretaje de Propiedades</h3>
+                <p>Intermediación inmobiliaria confiable</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>Mantente Informado</h2>
+            <p>Déjanos tu correo y te notificaremos cuando Torres AG esté listo para servir a tu negocio.</p>
+            
+            <div class="form-container">
+                <form class="email-form" id="emailForm">
+                    <input 
+                        type="email" 
+                        placeholder="Tu correo electrónico" 
+                        required
+                        pattern="[a-z0-9._%+\-]+@[a-z0-9.\-]+\.[a-z]{2,}$"
+                        title="Por favor, ingresa un correo válido"
+                    >
+                    <button type="submit" class="btn-primary">Notificarme</button>
+                </form>
+                <div class="success-message" id="successMessage">
+                    ✓ Gracias! Te enviaremos un email cuando estemos listos.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <h3 style="margin-bottom: 1rem; font-size: 1.5rem;">Torres AG</h3>
+            <p style="opacity: 0.9; margin-bottom: 1.5rem;">Soluciones integrales para la administración y asesorías inmobiliarias</p>
+            
+            <div class="social-links">
+                <a href="https://www.instagram.com/torresagadm?igsh=dmNnYXh5cGNtcnA1" target="_blank" rel="noopener noreferrer" title="Instagram">
+                    <svg fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.057-1.645.069-4.849.069-3.204 0-3.584-.012-4.849-.069-3.259-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.015-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zM5.838 12a6.162 6.162 0 1112.324 0 6.162 6.162 0 01-12.324 0zM12 16a4 4 0 110-8 4 4 0 010 8zm4.965-10.322a1.44 1.44 0 110 2.881 1.44 1.44 0 010-2.881z"></path>
+                    </svg>
+                </a>
+                <a href="https://www.linkedin.com/in/marcelo-torres-3a3657101/" target="_blank" rel="noopener noreferrer" title="LinkedIn">
+                    <svg fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.475-2.236-1.986-2.236-1.081 0-1.722.722-2.006 1.419-.103.25-.129.599-.129.949v5.437h-3.555s.047-8.842 0-9.766h3.555v1.381c.43-.664 1.199-1.61 2.923-1.61 2.135 0 3.735 1.39 3.735 4.38v5.615zM5.337 9.433c-1.144 0-1.915-.759-1.915-1.71 0-.955.77-1.71 1.958-1.71 1.187 0 1.914.759 1.939 1.71 0 .951-.752 1.71-1.982 1.71zm1.582 11.019H3.771V9.686h3.148v10.766zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"></path>
+                    </svg>
+                </a>
+            </div>
+
+            <div class="footer-text">
+                <p>&copy; 2026 Torres AG. Todos los derechos reservados.</p>
+                <p style="margin-top: 0.5rem; font-size: 0.85rem;">torresag.cl</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('emailForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const email = this.querySelector('input[type="email"]').value;
+            const successMessage = document.getElementById('successMessage');
+            
+            // Aquí puedes integrar con un servicio de email (SendGrid, Mailchimp, etc.)
+            console.log('Email registrado:', email);
+            
+            // Mostrar mensaje de éxito
+            successMessage.classList.add('show');
+            this.querySelector('input[type="email"]').value = '';
+            
+            // Ocultar mensaje después de 5 segundos
+            setTimeout(() => {
+                successMessage.classList.remove('show');
+            }, 5000);
+        });
+    </script>
+</body>
+</html>
